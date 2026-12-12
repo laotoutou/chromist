@@ -1,0 +1,29 @@
+name: Verify CDP documentation example
+on:
+  push:
+    branches: [verify/cdp-doc-example]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          test "$(uname -m)" = arm64
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 test --locked -p chromist --doc
+          cargo +1.95.0 build --locked -p chromist --example verify_attach
+          strip target/debug/examples/verify_attach
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chromist-attach-macos-arm64
+          path: target/debug/examples/verify_attach
+          retention-days: 1
+          if-no-files-found: error
