@@ -131,6 +131,21 @@ impl Browser {
 
     /// Attach to an already-running browser at the given WebSocket DevTools URL.
     ///
+    /// Pass the full browser endpoint (`ws://` or `wss://`), including its path
+    /// and any query string. If you only have Chrome's HTTP debugging origin,
+    /// [`Browser::connect_to_http`] discovers the endpoint via `/json/version`.
+    /// Keep credential-bearing endpoint URLs out of source code and logs.
+    ///
+    /// ```no_run
+    /// use chromist::Browser;
+    ///
+    /// # async fn verify() -> Result<(), Box<dyn std::error::Error>> {
+    /// let browser = Browser::connect(std::env::var("CHROME_CDP_URL")?).await?;
+    /// println!("{}", browser.version().await?.product);
+    /// # Ok(())
+    /// # }
+    /// ```
+    ///
     /// Unlike [`Browser::launch`], no child process is spawned and dropping
     /// the returned [`Browser`] does **not** terminate the browser — it only
     /// shuts down chromist's connection.
