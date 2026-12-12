@@ -132,9 +132,12 @@ impl Browser {
     /// Attach to an already-running browser at the given WebSocket DevTools URL.
     ///
     /// Pass the full browser endpoint (`ws://` or `wss://`), including its path
-    /// and any query string. If you only have Chrome's HTTP debugging origin,
-    /// [`Browser::connect_to_http`] discovers the endpoint via `/json/version`.
-    /// Keep credential-bearing endpoint URLs out of source code and logs.
+    /// and any query string. For local Chrome, use the `webSocketDebuggerUrl`
+    /// field from the HTTP debugging origin's `/json/version` response. If a
+    /// hosted browser already provides a CDP link, use it directly. See the
+    /// [Cloudbrowser virtual browser setup](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation)
+    /// for one example of obtaining a hosted endpoint. Keep credential-bearing
+    /// endpoint URLs out of source code and logs.
     ///
     /// ```no_run
     /// use chromist::Browser;
